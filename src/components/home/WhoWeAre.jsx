@@ -26,9 +26,9 @@ const WhoWeAre = () => {
         </div>
         <div className="relative">
           
-          <img
-  src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&h=400&fit=crop"
-  alt="Volunteers interacting with children and senior citizens during a rural outreach program."
+         <img
+  src="/pic/11.jpeg"
+  alt="Volunteers interacting with children and senior citizens"
   className="rounded-2xl shadow-card w-full object-cover"
   loading="lazy"
 />

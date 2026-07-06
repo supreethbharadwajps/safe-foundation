@@ -46,9 +46,9 @@ const Footer = () => {
           <div>
             <h3 className="text-white font-semibold text-lg">Contact</h3>
             <ul className="mt-3 space-y-2 text-sm">
-              <li className="flex items-start gap-2"><MapPin size={16} className="flex-shrink-0 mt-0.5" /> 123, Bannerghatta Road, Bengaluru, Karnataka</li>
-              <li className="flex items-center gap-2"><Phone size={16} /> +91 98765 43210</li>
-              <li className="flex items-center gap-2"><Mail size={16} /> info@safe-foundation.org</li>
+              <li className="flex items-start gap-2"><MapPin size={16} className="flex-shrink-0 mt-0.5" />Unity building, 9th floor, Tower block, Mission Road, Sampangi Rama Nagara, Bengaluru, Karnataka 560027</li>
+              <li className="flex items-center gap-2"><Phone size={16} /> +91 9886002012</li>
+              <li className="flex items-center gap-2"><Mail size={16} />  Girish@safefoundation.co.in</li>
             </ul>
           </div>
 

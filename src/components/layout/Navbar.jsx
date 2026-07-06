@@ -7,15 +7,17 @@ const Navbar = () => {
   const toggle = () => setIsOpen(!isOpen)
   const close = () => setIsOpen(false)
 
-  const navLinks = [
-    { to: '/', label: 'Home' },
-    { to: '/about', label: 'About' },
-    { to: '/programs', label: 'Programs' },
-    { to: '/get-involved', label: 'Get Involved' },
-    { to: '/gallery', label: 'Gallery' },
-    { to: '/success-stories', label: 'Stories' },
-    { to: '/contact', label: 'Contact' },
-  ]
+ const navLinks = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/programs', label: 'Programs' },
+  { to: '/events', label: 'Events' }, // new
+  { to: '/get-involved', label: 'Get Involved' },
+  { to: '/gallery', label: 'Gallery' },
+  { to: '/success-stories', label: 'Stories' },
+  { to: '/contact', label: 'Contact' },
+];
+  
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-neutral-200">

@@ -6,7 +6,7 @@ export const organizationSchema = {
   logo: 'https://safe-foundation.org/logo.png',
   description:
     'Safe Foundation provides free healthcare, eye care, education, sports, and senior citizen support in Karnataka.',
-  email: 'info@safe-foundation.org',
+  email: ' Girish@safefoundation.co.in',
   telephone: '+91-98765-43210',
   address: {
     '@type': 'PostalAddress',

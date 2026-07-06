@@ -1,54 +1,52 @@
-import React from 'react'
-import { Helmet } from 'react-helmet-async'
-import Hero from '../components/home/Hero'
-import ImpactCounters from '../components/home/ImpactCounters'
-import WhoWeAre from '../components/home/WhoWeAre'
-import FocusAreas from '../components/home/FocusAreas'
-import FeaturedCampaigns from '../components/home/FeaturedCampaigns'
-import UrgentMedical from '../components/home/UrgentMedical'
-import VoicesOfHope from '../components/home/VoicesOfHope'
-import CTABanner from '../components/ui/CTABanner'
-import FAQAccordion from '../components/ui/FAQAccordion'
-import { faqs } from '../data/faqs'
-import EventCard from '../components/ui/EventCard'
-import { events } from '../data/events'
-import { organizationSchema, websiteSchema } from '../utils/schema'
+// src/pages/Home.jsx
+import React from 'react';
+import { Helmet } from 'react-helmet-async';
+import Hero from '../components/home/Hero';
+import ImpactCounters from '../components/home/ImpactCounters';
+import WhoWeAre from '../components/home/WhoWeAre';
+import FocusAreas from '../components/home/FocusAreas';
+import UrgentMedical from '../components/home/UrgentMedical';
+import VoicesOfHope from '../components/home/VoicesOfHope';
+import CTABanner from '../components/ui/CTABanner';
+import FAQAccordion from '../components/ui/FAQAccordion';
+import EventCard from '../components/ui/EventCard';
+import { faqs } from '../data/faqs';
+import { events } from '../data/events'; // import events
 
 const Home = () => {
+  // Get latest 6 events (by id or date – we'll just slice the first 6)
+  const recentEvents = events.slice(0, 6);
+
   return (
     <>
       <Helmet>
-        <title>Safe Foundation – Healthcare, Education & Community Welfare</title>
-        <meta name="description" content="Safe Foundation provides free healthcare, eye care, education, sports, and senior citizen support in Karnataka. Join us to make a difference." />
-       {/* Organization Schema */}
-        <script type="application/ld+json">
-          {JSON.stringify(organizationSchema)}
-        </script>
-        
-        {/* WebSite Schema */}
-        <script type="application/ld+json">
-          {JSON.stringify(websiteSchema)}
-        </script>
-      
+        <title>SAFE Foundation – Health, Education & Community Welfare</title>
+        <meta name="description" content="SAFE Foundation works in health, education, school adoption, community development, and environmental sustainability. Join us to make a difference." />
       </Helmet>
       <Hero />
       <ImpactCounters />
       <WhoWeAre />
       <FocusAreas />
-      <FeaturedCampaigns />
-      
-<section className="py-16 px-4 max-w-7xl mx-auto bg-neutral-50">
-  <div className="text-center max-w-3xl mx-auto mb-12">
-    <p className="text-accent font-semibold text-sm uppercase tracking-wider">Our Impact in Action</p>
-    <h2 className="text-3xl md:text-4xl font-bold text-primary">Recent Events & Community Outreach</h2>
-    <p className="mt-4 text-neutral-600 text-lg">See how we are making a difference in Karnataka through medical camps, eye care, and health awareness.</p>
-  </div>
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-    {events.map((event) => (
-      <EventCard key={event.id} {...event} />
-    ))}
-  </div>
-</section>
+
+      {/* New Events Section (replaces campaigns) */}
+      <section className="py-16 px-4 max-w-7xl mx-auto bg-neutral-50">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <p className="text-accent font-semibold text-sm uppercase tracking-wider">Our Impact in Action</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-primary">Recent Events</h2>
+          <p className="mt-4 text-neutral-600 text-lg">See how we are making a difference through sports, covid relief, and community outreach.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {recentEvents.map((event) => (
+            <EventCard key={event.id} {...event} />
+          ))}
+        </div>
+        <div className="text-center mt-10">
+          <a href="/events" className="inline-block bg-primary hover:bg-primary-dark text-white px-8 py-3 rounded-full font-semibold transition">
+            View All Events →
+          </a>
+        </div>
+      </section>
+
       <UrgentMedical />
       <VoicesOfHope />
       <section className="py-16 px-4 max-w-7xl mx-auto">
@@ -57,14 +55,14 @@ const Home = () => {
       </section>
       <CTABanner
         title="Be Part of Every Story of Hope"
-        description="Subscribe to our newsletter to receive inspiring stories, updates from the field, and volunteer opportunities."
+        description="Subscribe to our newsletter to receive inspiring stories and updates from the field."
         primaryLink="/contact"
         primaryText="Subscribe Now"
         secondaryLink="/get-involved"
         secondaryText="Get Involved"
       />
     </>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;
