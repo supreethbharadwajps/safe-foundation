@@ -1,4 +1,3 @@
-// src/pages/Home.jsx
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import Hero from '../components/home/Hero';
@@ -11,11 +10,15 @@ import CTABanner from '../components/ui/CTABanner';
 import FAQAccordion from '../components/ui/FAQAccordion';
 import EventCard from '../components/ui/EventCard';
 import { faqs } from '../data/faqs';
-import { events } from '../data/events'; // import events
+import { events } from '../data/events';
 
 const Home = () => {
-  // Get latest 6 events (by id or date – we'll just slice the first 6)
-  const recentEvents = events.slice(0, 6);
+  // Pick one event from each category
+  const featuredEvents = [
+    events.find(e => e.category === 'Sports'),
+    events.find(e => e.category === 'Covid Relief'),
+    events.find(e => e.category === 'Awards & Felicitations'),
+  ].filter(Boolean); // remove undefined if a category is missing
 
   return (
     <>
@@ -28,15 +31,15 @@ const Home = () => {
       <WhoWeAre />
       <FocusAreas />
 
-      {/* New Events Section (replaces campaigns) */}
+      {/* Featured Events Section – only 3 cards */}
       <section className="py-16 px-4 max-w-7xl mx-auto bg-neutral-50">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <p className="text-accent font-semibold text-sm uppercase tracking-wider">Our Impact in Action</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-primary">Recent Events</h2>
-          <p className="mt-4 text-neutral-600 text-lg">See how we are making a difference through sports, covid relief, and community outreach.</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-primary">Featured Events</h2>
+          <p className="mt-4 text-neutral-600 text-lg">Highlights from our sports, covid relief, and award initiatives.</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {recentEvents.map((event) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {featuredEvents.map((event) => (
             <EventCard key={event.id} {...event} />
           ))}
         </div>
